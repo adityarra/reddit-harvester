@@ -130,7 +130,7 @@ Devvit.addSchedulerJob({
 // 4. INSTALLATION MENU BUTTONS
 Devvit.addMenuItem({
   label: 'Install: Schedule Daily Harvest (Midnight IST)',
-  location: 'subreddit',
+  location: 'post',
   onPress: async (event, context) => {
     // Cron string for 18:30 UTC = Midnight IST
     await context.scheduler.schedule('harvest-reddit-daily', '30 18 * * *');
@@ -140,7 +140,7 @@ Devvit.addMenuItem({
 
 Devvit.addMenuItem({
   label: 'Debug: Run Harvest Now',
-  location: 'subreddit',
+  location: 'post',
   onPress: async (event, context) => {
     await context.scheduler.schedule('harvest-reddit-daily', new Date());
     context.ui.showToast('Manual harvest triggered! Check Discord.');
